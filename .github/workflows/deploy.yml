@@ -15,11 +15,9 @@ jobs:
         run: npm install --global @salesforce/cli
 
       - name: Login to Salesforce
-        working-directory: MyFirstProject
         run: |
           echo "${{ secrets.SFDX_AUTH_URL }}" > auth.txt
           sf org login sfdx-url --sfdx-url-file auth.txt --alias myorg
 
       - name: Deploy HelloWorld Apex
-        working-directory: MyFirstProject
         run: sf project deploy start --metadata ApexClass:HelloWorld --target-org myorg
